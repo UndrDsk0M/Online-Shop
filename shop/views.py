@@ -8,9 +8,13 @@ from items.models import Items
 
 import yagmail
 import logging
+import os
 import threading
 
-yag = yagmail.SMTP("example@gmail.com", "Code code code code")
+yag = yagmail.SMTP(
+    os.environ.get("SHOP_SMTP_USER", "support@example.com"),
+    os.environ.get("SHOP_SMTP_PASSWORD", ""),
+)
 problem_saver = logging.getLogger(__name__)
 
 @api_view(['POST'])
@@ -23,7 +27,8 @@ def add_to_cart(request):
 
 def send_EMail(name="", email="", msg=""""""):
     try :
-        yag.send(to="support@example.com", subject=f"from '{email}'", contents=f"{name} sayed : \n\n{msg}")
+        owner_email = os.environ.get("SHOP_OWNER_EMAIL", "support@example.com")
+        yag.send(to=owner_email, subject=f"from '{email}'", contents=f"{name} sayed : \n\n{msg}")
     except :
         print(msg)
 def get_data(request):
