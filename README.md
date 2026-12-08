@@ -28,3 +28,7 @@ but ill update it later...
 
 ### Item Page
 ![image](https://github.com/UndrDsk0M/Online-Shop/assets/166233908/58a3c59d-e33c-4afc-8ca0-cfdc7384b377)
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
